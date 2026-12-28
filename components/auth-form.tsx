@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { api, setSession } from "@/lib/api";
 import { Brand } from "./brand";
 import { Button } from "./ui/button";
@@ -11,6 +11,7 @@ export function AuthForm({
   role?: "buyer" | "seller" | "admin";
   register?: boolean;
 }) {
+  const pathname = usePathname();
   const router = useRouter();
   const params = useSearchParams();
   const [mode, setMode] = useState(
@@ -73,7 +74,11 @@ export function AuthForm({
               " frontend to sign in.",
           );
         setSession(result);
-        const next = params.get("next");
+        const next =
+          params.get("next") ||
+          (pathname.startsWith("/" + role + "/")
+            ? pathname + (params.toString() ? "?" + params.toString() : "")
+            : null);
         router.push(
           next?.startsWith("/" + role + "/") ? next : "/" + role + "/dashboard",
         );
@@ -87,7 +92,7 @@ export function AuthForm({
     }
   }
   return (
-    <main className="ms-auth">
+    <main className="ms-auth rx-auth-background">
       <section className="ms-card ms-auth-card">
         <Brand />
         <h1>

@@ -16,6 +16,12 @@ export type Product = {
   description: string;
 };
 export type Seller = {
+  profileImage?: string | null;
+  state?: string;
+  address?: string;
+  pincode?: string;
+  gst?: string | null;
+  pan?: string | null;
   userId?: string;
   subscriptionExpiresAt?: string | null;
   active?: boolean;

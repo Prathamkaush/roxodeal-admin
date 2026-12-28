@@ -1,6 +1,7 @@
 "use client";
 import { appHref } from "@/lib/app-links";
 import Link from "next/link";
+import { AuthForm } from "./auth-form";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
@@ -55,12 +56,8 @@ export function PanelShell({
     );
   if (authenticatedRole !== role)
     return (
-      <div className="ms-card">
-        <h1>Sign in required</h1>
-        <p>Use your {role} account to access this workspace.</p>
-        <Link href={"/login?next=" + encodeURIComponent(pathname)}>
-          Sign in
-        </Link>
+      <div className="rx-workspace-signin">
+        <AuthForm role={role} />
       </div>
     );
   if (error)

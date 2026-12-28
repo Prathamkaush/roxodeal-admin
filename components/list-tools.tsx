@@ -42,7 +42,9 @@ export function RecordList<T>({
   columns = 5,
   label,
   dateValue,
+  csvColumns,
 }: {
+  csvColumns?: { label: string; value: (item: T) => unknown }[];
   items: T[];
   searchText: (item: T) => string;
   filters?: Filter<T>[];
@@ -158,6 +160,36 @@ export function RecordList<T>({
           Clear filters
         </Button>
       </div>
+      {csvColumns && (
+        <Button
+          variant="outline"
+          disabled={loading || !filtered.length}
+          onClick={() => {
+            const cell = (value: unknown) => {
+              let text = String(value ?? "");
+              if (/^[\s]*[=+@-]/.test(text) || /^[\t\r\n]/.test(text))
+                text = "'" + text;
+              return '"' + text.replaceAll('"', '""') + '"';
+            };
+            const csv = [
+              csvColumns.map((column) => cell(column.label)).join(","),
+              ...filtered.map((item) =>
+                csvColumns.map((column) => cell(column.value(item))).join(","),
+              ),
+            ].join("\r\n");
+            const url = URL.createObjectURL(
+              new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }),
+            );
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `${label.toLowerCase()}-${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }}
+        >
+          Export CSV ({filtered.length})
+        </Button>
+      )}
       {loading ? (
         <TableShimmer columns={columns} />
       ) : (

@@ -1920,3 +1920,14 @@ a svg {
   .kyc-admin-business { grid-template-columns: 1fr; }
   .kyc-admin-pagination { gap: 8px; }
 }
+
+.rx-workspace-signin { min-height:100svh; display:grid; place-items:center; padding:32px; background:#fff; }
+.rx-workspace-signin .ms-auth { width:100%; max-width:1480px; margin:0 auto; }
+.ms-auth.rx-auth-background { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; align-items:center; min-height:660px; padding:56px 24px; border-radius:16px; background:linear-gradient(120deg,rgba(10,37,57,.82),rgba(18,62,96,.4)),url('/images/factory-hall.png') center/cover; }
+.rx-auth-background .ms-auth-card { width:100%; max-width:460px; padding:36px; background:#fff; border:1px solid #dce8ef; border-top:4px solid #f3b544; border-radius:12px; box-shadow:0 22px 70px rgba(6,24,38,.28); }
+.rx-auth-background .ms-auth-card > .brand { margin-bottom:18px; }
+@media(max-width:600px) { .rx-workspace-signin { padding:14px; } .ms-auth.rx-auth-background { min-height:calc(100svh - 28px); padding:24px 14px; } .rx-auth-background .ms-auth-card { padding:26px 20px; } }
+
+.rx-seller-details { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin:20px 0; }
+.rx-seller-details dt { text-transform:capitalize; font-size:12px; color:#64748b; }
+.rx-seller-details dd { margin:4px 0 0; overflow-wrap:anywhere; }

@@ -8,6 +8,7 @@ import {
   Documents,
 } from "./live-workspace";
 import Link from "next/link";
+import { SellerDetails } from "./seller-details";
 import { RecordList } from "./list-tools";
 import { KycReviews } from "./kyc-review";
 import { CmsEditor } from "./cms-editor";
@@ -122,6 +123,7 @@ export function AdminPanel({ path }: { path: string[] }) {
                     <td>
                       <div className="ms-table-actions">
                         <button
+                          disabled={p.status === "Deleted"}
                           onClick={() =>
                             update((s) => ({
                               ...s,
@@ -139,7 +141,11 @@ export function AdminPanel({ path }: { path: string[] }) {
                             }))
                           }
                         >
-                          {p.status === "Active" ? "Deactivate" : "Activate"}
+                          {p.status === "Deleted"
+                            ? "Deleted"
+                            : p.status === "Active"
+                              ? "Deactivate"
+                              : "Activate"}
                         </button>
                       </div>
                     </td>
@@ -152,7 +158,8 @@ export function AdminPanel({ path }: { path: string[] }) {
       </>
     );
   }
-  if (section === "kyc") return <KycReviews />;
+  if (section === "kyc")
+    return <KycReviews key={path[1] || "list"} sellerId={path[1]} />;
   if (section === "subscription" || section === "subscriptions")
     return (
       <>
@@ -164,6 +171,7 @@ export function AdminPanel({ path }: { path: string[] }) {
         <AdminPlans />
       </>
     );
+  if (section === "sellers" && path[1]) return <SellerDetails id={path[1]} />;
   if (section === "sellers")
     return (
       <>
@@ -176,6 +184,41 @@ export function AdminPanel({ path }: { path: string[] }) {
           key="sellers"
           label="Suppliers"
           items={state.sellers}
+          csvColumns={[
+            { label: "Seller ID", value: (s) => s.id },
+            ...(
+              [
+                "company",
+                "name",
+                "email",
+                "phone",
+                "category",
+                "city",
+                "state",
+                "address",
+                "pincode",
+                "gst",
+                "pan",
+                "years",
+                "kyc",
+                "kycNote",
+                "credits",
+                "subscriptionExpiresAt",
+              ] as const
+            ).map((key) => ({
+              label: key,
+              value: (s: (typeof state.sellers)[number]) => s[key],
+            })),
+            {
+              label: "Plan",
+              value: (s) =>
+                state.plans.find((p) => p.id === s.plan)?.name || s.plan,
+            },
+            {
+              label: "Account",
+              value: (s) => (s.active ? "Active" : "Suspended"),
+            },
+          ]}
           loading={!ready}
           columns={6}
           searchText={(s) =>
@@ -206,7 +249,7 @@ export function AdminPanel({ path }: { path: string[] }) {
                 {rows.map((s) => (
                   <tr key={s.id}>
                     <td>
-                      <Link href={"/suppliers/" + s.id}>
+                      <Link href={"/admin/sellers/" + s.id}>
                         <strong>{s.company}</strong>
                         <small>
                           {s.city} · {s.email}
