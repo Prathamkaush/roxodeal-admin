@@ -9,6 +9,7 @@ import {
 } from "./live-workspace";
 import Link from "next/link";
 import { SellerDetails } from "./seller-details";
+import { AdminProductDetails } from "./product-details";
 import { RecordList } from "./list-tools";
 import { KycReviews } from "./kyc-review";
 import { CmsEditor } from "./cms-editor";
@@ -48,6 +49,7 @@ export function AdminPanel({ path }: { path: string[] }) {
       </>
     );
   if (section === "products") {
+    if (path[1]) return <AdminProductDetails key={path[1]} id={path[1]} />;
     const list = state.products;
     return (
       <>
@@ -97,7 +99,7 @@ export function AdminPanel({ path }: { path: string[] }) {
                   <tr key={p.id}>
                     <td>
                       <Link
-                        href={"/products/" + p.id}
+                        href={"/admin/products/" + encodeURIComponent(p.id)}
                         className="ms-table-product"
                       >
                         <img src={p.image} alt="" />
@@ -122,6 +124,11 @@ export function AdminPanel({ path }: { path: string[] }) {
                     </td>
                     <td>
                       <div className="ms-table-actions">
+                        <Link
+                          href={"/admin/products/" + encodeURIComponent(p.id)}
+                        >
+                          View details
+                        </Link>
                         <button
                           disabled={p.status === "Deleted"}
                           onClick={() =>

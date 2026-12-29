@@ -105,7 +105,13 @@ export function SellerDetails({ id }: { id: string }) {
             <tbody>
               {products.map((product) => (
                 <tr key={product.id}>
-                  <td>{product.name}</td>
+                  <td>
+                    <Link
+                      href={"/admin/products/" + encodeURIComponent(product.id)}
+                    >
+                      {product.name}
+                    </Link>
+                  </td>
                   <td>{product.category}</td>
                   <td>{money(product.price)}</td>
                   <td>

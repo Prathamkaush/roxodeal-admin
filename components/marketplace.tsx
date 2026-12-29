@@ -24,7 +24,7 @@ export function ProductGrid({ products }: { products?: Product[] }) {
         return (
           <article className="ms-product-card" key={p.id}>
             <div className="ms-product-image">
-              <Link href={"/products/" + p.id}>
+              <Link href={"/admin/products/" + encodeURIComponent(p.id)}>
                 <img src={p.image} alt={p.name} loading="lazy" />
               </Link>
               <button
@@ -46,7 +46,7 @@ export function ProductGrid({ products }: { products?: Product[] }) {
             </div>
             <div className="ms-product-body">
               <small>{p.category}</small>
-              <Link href={"/products/" + p.id}>
+              <Link href={"/admin/products/" + encodeURIComponent(p.id)}>
                 <h3>{p.name}</h3>
               </Link>
               <p className="ms-product-price">
@@ -56,7 +56,7 @@ export function ProductGrid({ products }: { products?: Product[] }) {
                 MOQ: {p.moq.toLocaleString("en-IN")} {p.unit}s
               </p>
               <Link
-                href={"/suppliers/" + p.sellerId}
+                href={"/admin/sellers/" + encodeURIComponent(p.sellerId)}
                 className="ms-supplier-line"
               >
                 {s?.kyc === "Approved" && <ShieldCheck size={15} />}{" "}
